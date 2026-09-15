@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
+import { appUrl } from "@/lib/site";
 import "./globals.css";
 // KaTeX styles for the exam player's LaTeX rendering — imported once, app-wide.
 import "katex/dist/katex.min.css";
@@ -18,10 +19,16 @@ const fraunces = Fraunces({
   axes: ["opsz"],
 });
 
+/**
+ * Canonicals point at www.admitverse.com/mock/..., never the Vercel origin or the
+ * old mock.admitverse.com subdomain. Built from lib/site rather than
+ * metadataBase-relative paths, which do not carry the basePath.
+ */
 export const metadata: Metadata = {
-  title: "Register — dMAT Mock",
+  title: "dMAT Mock Test — Timed Practice | AdmitVerse",
   description:
-    "Register for the dMAT mock examination — the Digital Master Test for students applying to Master's programmes in Germany.",
+    "Full-length, timed dMAT mock tests — the Digital Master Test for students applying to Master's programmes in Germany — with a scored report after every attempt.",
+  alternates: { canonical: appUrl("/") },
 };
 
 export const viewport: Viewport = {

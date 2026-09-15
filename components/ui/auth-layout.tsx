@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ExamCardWall } from "@/components/ui/exam-card-wall";
 import { Typewriter, useTypewriterCycle } from "@/components/ui/typewriter";
 import { EXAM_SHOWCASE } from "@/lib/exam-showcase";
+import { MARKETING_MOCK_URL, SITE_ORIGIN, appUrl } from "@/lib/site";
 
 const PURSUITS = [
   { label: "Mock Test", Icon: NotebookPen, delay: "0s" },
@@ -121,6 +122,54 @@ function BrandPanel() {
   );
 }
 
+const CRUMBS = [
+  { name: "AdmitVerse", url: SITE_ORIGIN },
+  { name: "dMAT Mock Test", url: MARKETING_MOCK_URL },
+  { name: "Full-length mock", url: appUrl("/") },
+];
+
+/**
+ * Back to the marketing page this app sits behind, plus BreadcrumbList data so
+ * search shows the same trail. Static markup, so it is in the server HTML.
+ */
+function Breadcrumb() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: CRUMBS.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.url,
+    })),
+  };
+  return (
+    <nav aria-label="Breadcrumb" className="text-[13px] text-ink-secondary">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a href={SITE_ORIGIN} className="transition-colors hover:text-ink">
+            AdmitVerse
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li>
+          <a href={MARKETING_MOCK_URL} className="transition-colors hover:text-ink">
+            dMAT Mock Test
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li aria-current="page" className="text-ink">
+          Full-length mock
+        </li>
+      </ol>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </nav>
+  );
+}
+
 /**
  * Split screen: the flow on the left, ambient brand panel on the right.
  * The panel is md-and-up only — on a phone the form is the whole screen, so
@@ -129,8 +178,11 @@ function BrandPanel() {
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-2">
-      <main className="flex min-h-dvh items-center justify-center px-6 py-12 md:min-h-0">
-        <div className="w-full max-w-[400px]">{children}</div>
+      <main className="flex min-h-dvh flex-col px-6 py-6 md:min-h-0">
+        <Breadcrumb />
+        <div className="flex flex-1 items-center justify-center py-8">
+          <div className="w-full max-w-[400px]">{children}</div>
+        </div>
       </main>
       <BrandPanel />
     </div>

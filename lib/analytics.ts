@@ -15,7 +15,7 @@
  * tracking, not cross-subdomain.
  */
 
-export {};
+import { BASE_PATH } from "./site";
 
 declare global {
   interface Window {
@@ -66,9 +66,13 @@ function send(name: EventName, params: EventParams = {}) {
  */
 export function trackPageView(path: string, title?: string, absolute = false) {
   if (typeof window === "undefined") return;
+  // The app shares www.admitverse.com with the marketing site, so every path —
+  // virtual or real (usePathname omits the basePath) — is reported under /mock,
+  // never as a bare "/app/dashboard" that would collide with www's own pages.
+  const fullPath = `${BASE_PATH}${path === "/" ? "/" : path}`;
   send("page_view", {
-    page_location: absolute ? window.location.href : `${window.location.origin}${path}`,
-    page_path: path,
+    page_location: absolute ? window.location.href : `${window.location.origin}${fullPath}`,
+    page_path: fullPath,
     page_title: title ?? document.title,
   });
 }

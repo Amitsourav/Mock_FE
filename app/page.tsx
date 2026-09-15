@@ -75,10 +75,28 @@ export default function Page() {
     setStep({ name: "phone" });
   }, []);
 
+  // The first paint, and so the server HTML. It carries real content (what the
+  // page is) rather than a bare spinner, so the page reads without JavaScript;
+  // the session check swaps in the right step a moment later.
   if (step.name === "boot" || step.name === "loadingProfile") {
     return (
       <AuthLayout>
-        <p role="status" className="text-center text-[15px] text-ink-secondary">
+        <header className="mb-8">
+          <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+            dMAT Mock Test
+          </h1>
+          <p className="mt-3 max-w-[40ch] text-[16px] leading-relaxed text-ink-secondary">
+            Full-length, timed practice for the Digital Master Test — a 76-question paper under
+            real exam conditions, with a scored report and question-by-question review after
+            every attempt.
+          </p>
+        </header>
+        <noscript>
+          <p className="text-[15px] text-ink-secondary">
+            The mock test runs in your browser — please enable JavaScript to start.
+          </p>
+        </noscript>
+        <p role="status" className="text-[15px] text-ink-secondary">
           <span
             aria-hidden="true"
             className="animate-spin-slow mr-2 inline-block h-4 w-4 -mb-0.5 rounded-full border-2 border-current border-t-transparent opacity-50"
