@@ -81,7 +81,7 @@ export function AppShell({
   // each screen its own page in reports. The automatic page_view is off, and
   // real navigations are handled by PageViewTracker, so nothing double-counts.
   useEffect(() => {
-    trackPageView(`/app/${view}`, `${VIEW_TITLE[view]} — dMAT Mock`);
+    trackPageView(`/app/${view}`, `${VIEW_TITLE[view]} | dMAT Mock`);
   }, [view]);
 
   const openComingSoon = useCallback(() => setComingSoonOpen(true), []);

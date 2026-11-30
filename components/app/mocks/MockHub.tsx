@@ -105,7 +105,7 @@ export function MockHub({
               <h2 className="text-[17px] font-semibold text-ink">Your command centre is ready</h2>
               <p className="mt-1 max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">
                 Take your first mock below to unlock progress tracking, AI performance insights,
-                predicted score, and subject-wise mastery — all in one place.
+                predicted score, and subject-wise mastery, all in one place.
               </p>
             </div>
           </div>

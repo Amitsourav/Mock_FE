@@ -455,7 +455,7 @@ function Unavailable({ failed }: { failed: boolean }) {
         {failed ? "The paper for this question isn't available" : "Nothing to show yet"}
       </p>
       <p className="mx-auto mt-2 max-w-[46ch] text-[13.5px] leading-relaxed text-ink-secondary">
-        Your result for it is above — how it was marked, which concept it tested and how long you
+        Your result for it is above: how it was marked, which concept it tested and how long you
         spent. The question text and options aren&apos;t stored for this attempt.
       </p>
     </div>

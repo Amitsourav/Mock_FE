@@ -240,7 +240,7 @@ function SharedDashboard({ snap }: { snap: SharedDashboardSnapshot }) {
       </div>
 
       <p className="pb-4 text-center text-[12px] text-ink-secondary">
-        This is a frozen snapshot — it doesn&apos;t update as {snap.shared_by} takes more mocks.
+        This is a frozen snapshot. It doesn&apos;t update as {snap.shared_by} takes more mocks.
       </p>
     </div>
   );
@@ -319,7 +319,7 @@ export default function SharePage({ params }: { params: Promise<{ token: string 
           </div>
           <LeaderboardBoard data={report.leaderboard} meLabel={first} />
           <p className="py-6 text-center text-[12px] text-ink-secondary">
-            This is a frozen snapshot — it doesn&apos;t update.
+            This is a frozen snapshot. It doesn&apos;t update.
           </p>
         </div>
       </Shell>
@@ -346,7 +346,7 @@ export default function SharePage({ params }: { params: Promise<{ token: string 
           onUnauthorized={() => {}}
         />
         <p className="py-6 text-center text-[12px] text-ink-secondary">
-          This is a frozen snapshot — it doesn&apos;t update.
+          This is a frozen snapshot. It doesn&apos;t update.
         </p>
       </Shell>
     );

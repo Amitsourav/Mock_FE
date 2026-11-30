@@ -33,7 +33,7 @@ import type { Paper, PaperQuestion } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const SUBMIT_FALLBACK =
-  "We're checking your answers — we'll let you know once your result is ready.";
+  "We're checking your answers. We'll let you know once your result is ready.";
 
 type Phase =
   | { name: "loading" }
@@ -332,7 +332,7 @@ export function ExamPlayer({
         <div className="mx-auto w-full max-w-[440px] rounded-[18px] border border-hairline bg-surface-card p-7 text-left shadow-[var(--shadow-card)]">
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-field px-2.5 py-1 text-[11px] font-medium text-ink-secondary">
             <ShieldCheck className="size-3 text-brand" strokeWidth={2.5} aria-hidden="true" />
-            Proctored — fullscreen
+            Proctored: fullscreen
           </div>
           <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-ink">
             You&apos;re about to begin
@@ -354,7 +354,7 @@ export function ExamPlayer({
             </div>
           </dl>
           <p className="mt-4 text-[13px] leading-relaxed text-ink-secondary">
-            The test runs in fullscreen. Leaving the tab, window or fullscreen is recorded — after
+            The test runs in fullscreen. Leaving the tab, window or fullscreen is recorded. After
             two warnings your test is submitted automatically. The clock is already running.
           </p>
           <div className="mt-6">

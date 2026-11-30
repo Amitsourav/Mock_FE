@@ -52,11 +52,13 @@ const READINESS: Record<CollegeReadiness, { label: string; color: string }> = {
   unknown: { label: "Pending", color: "var(--ink-secondary)" },
 };
 
-/** The three UG fields that trigger the dMAT requirement. */
+/** The four UG fields that trigger the dMAT requirement (APS India; Tourism and
+ *  Hospitality added 5 Nov 2026). Keep in sync with the backend's _DMAT_FIELDS. */
 const FIELD_OPTIONS: { value: DmatField; label: string }[] = [
   { value: "engineering", label: "Engineering" },
   { value: "commerce_finance_economics", label: "Commerce / Accounting / Finance / Economics" },
   { value: "business_management", label: "Business / Management" },
+  { value: "tourism_hospitality", label: "Tourism / Travel / Hotel / Hospitality" },
 ];
 
 /**
@@ -140,10 +142,10 @@ const TIER_SECTIONS: { key: Tier; title: string; subtitle: string; color: string
   {
     key: "reach",
     title: "Aim",
-    subtitle: "Selective — competitive, worth a shot",
+    subtitle: "Selective: competitive, worth a shot",
     color: "var(--mastery-developing)",
   },
-  { key: "target", title: "Moderate", subtitle: "Realistic — apply", color: "var(--brand)" },
+  { key: "target", title: "Moderate", subtitle: "Realistic: apply", color: "var(--brand)" },
   {
     key: "safe",
     title: "Fallback",
@@ -208,7 +210,7 @@ function ResultsBand({
           </h3>
           <p className="mt-1.5 max-w-[48ch] text-[13px] leading-relaxed text-ink-secondary">
             {eligibility?.recognized
-              ? `Your degree is recognized (${eligibility.status}) — every university below accepts applications from your profile`
+              ? `Your degree is recognized (${eligibility.status}), so every university below accepts applications from your profile`
               : "Public, tuition-free programmes matched to your profile"}
             {fieldLabel ? ` in ${fieldLabel}` : ""}.
           </p>
@@ -381,7 +383,7 @@ function UniversityOfferCard({
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${cleanScraped(p.name)} — view programme`}
+                    aria-label={`${cleanScraped(p.name)}: view programme`}
                     className="group flex items-center gap-3 px-4 py-2.5 pl-[68px] transition-colors hover:bg-surface-field/70"
                   >
                     {inner}
@@ -973,7 +975,7 @@ function BoardingPass({
               </div>
               {totalUniversities > 0 ? (
                 <p className="mt-2 text-[12px] text-ink-secondary">
-                  and more — {totalUniversities} public programmes you can apply to in your field.
+                  and more: {totalUniversities} public programmes you can apply to in your field.
                 </p>
               ) : null}
             </div>
@@ -1305,8 +1307,8 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
           Your route to a German&nbsp;Master&apos;s.
         </h1>
         <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-secondary">
-          Three stops: your papers, your ticket, and every public university it can take you to —
-          read honestly, no invented cut-offs.
+          Three stops: your papers, your ticket, and every public university it can take you to.
+          Read honestly, with no invented cut-offs.
         </p>
         <JourneyStrip stage={journeyStage} />
       </div>
@@ -1314,7 +1316,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
       {/* ------- Zone 01 · check-in ------- */}
       <section aria-labelledby="cp-zone-checkin" className="reveal" style={{ animationDelay: "60ms" }}>
         <h2 id="cp-zone-checkin" className="sr-only">
-          Check-in — your papers
+          Check-in: your papers
         </h2>
         <Sign no="01" eyebrow="Check-in" title="Your papers" done={papersDone} />
         <div className="mt-3 grid gap-3 lg:grid-cols-3">
@@ -1365,7 +1367,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
         style={{ animationDelay: "140ms" }}
       >
         <h2 id="cp-zone-boarding" className="sr-only">
-          Boarding — your ticket
+          Boarding: your ticket
         </h2>
         <Sign no="02" eyebrow="Boarding" title="Your ticket" done={ticketReady} />
         <div className="relative mt-3">
@@ -1393,7 +1395,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
         style={{ animationDelay: "220ms" }}
       >
         <h2 id="cp-zone-arrivals" className="sr-only">
-          Arrivals — public universities
+          Arrivals: public universities
         </h2>
         <Sign
           no="03"
@@ -1424,8 +1426,8 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
             ·{" "}
             <span className="font-semibold text-brand">
               {programs.admission_summary.restricted} selective
-            </span>{" "}
-            — open-admission programmes admit everyone who meets the requirements.
+            </span>.{" "}
+            Open-admission programmes admit everyone who meets the requirements.
           </p>
         ) : null}
 
@@ -1454,7 +1456,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
                 <input
                   value={refineText}
                   onChange={(e) => setRefineText(e.target.value)}
-                  placeholder="Refine — e.g. robotics, data, supply chain…"
+                  placeholder="Refine, e.g. robotics, data, supply chain…"
                   className="h-[46px] w-full rounded-[12px] border border-hairline bg-surface pl-10 pr-4 text-[14px] text-ink transition-[border-color] placeholder:text-ink-secondary/70 focus:border-brand"
                 />
               </div>
@@ -1526,7 +1528,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
 
                       {visibleGroups.length === 0 && shortlistOnly ? (
                         <p className="mt-3 py-6 text-center text-[13px] text-ink-secondary">
-                          None of the loaded universities are starred yet — tap the star on any
+                          None of the loaded universities are starred yet. Tap the star on any
                           offer to build your shortlist.
                         </p>
                       ) : null}
@@ -1577,7 +1579,7 @@ export function CollegePredictorView({ onUnauthorized }: { onUnauthorized: () =>
 
                               {tierGroups.length === 0 ? (
                                 <p className="mt-3 text-[13px] text-ink-secondary">
-                                  None loaded yet — refine or load more below.
+                                  None loaded yet. Refine or load more below.
                                 </p>
                               ) : (
                                 <div className="mt-3 flex flex-col gap-3">

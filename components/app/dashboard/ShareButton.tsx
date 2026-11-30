@@ -113,7 +113,7 @@ export function ShareButton({
             </p>
           ) : revoked ? (
             <p className="py-2 text-[14px] leading-relaxed text-ink-secondary">
-              Link revoked — anyone opening it now sees &ldquo;unavailable&rdquo;.
+              Link revoked. Anyone opening it now sees &ldquo;unavailable&rdquo;.
             </p>
           ) : link ? (
             <div className="flex flex-col gap-4">
@@ -123,8 +123,8 @@ export function ShareButton({
                   ? "your report"
                   : scope === "leaderboard"
                     ? "your leaderboard standing"
-                    : "this result"}{" "}
-                — no login needed. It won&apos;t update as you take more mocks.
+                    : "this result"}.{" "}
+                No login needed. It won&apos;t update as you take more mocks.
               </p>
 
               <div className="flex items-center gap-2">
