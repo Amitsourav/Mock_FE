@@ -149,7 +149,7 @@ function GroupPanel({
       </div>
 
       {concepts.length === 0 ? (
-        <p className="py-2 text-[13px] text-ink-secondary">Nothing here — nicely done.</p>
+        <p className="py-2 text-[13px] text-ink-secondary">Nothing here. Nicely done.</p>
       ) : (
         <ul className="flex max-h-[312px] flex-col gap-2 overflow-y-auto overscroll-contain pr-1">
           {concepts.map((c) => (
@@ -215,8 +215,8 @@ export function ReadyToFix({ concepts }: { concepts: ConceptMastery[] }) {
 
       {/* Legend — makes a high-% "Revise" ring make sense. */}
       <p className="text-[12px] leading-relaxed text-ink-secondary">
-        <span className="font-medium text-ink">Learn</span> — build from the ground up.{" "}
-        <span className="font-medium text-ink">Revise</span> — you mastered it, but memory is
+        <span className="font-medium text-ink">Learn</span>: build from the ground up.{" "}
+        <span className="font-medium text-ink">Revise</span>: you mastered it, but memory is
         decaying, so a high % can still need a refresh. The ring shows current mastery.
       </p>
     </div>

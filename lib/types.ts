@@ -384,8 +384,12 @@ export type AnabinInstitution = {
   status: string;
 };
 
-/** The three UG fields that trigger the dMAT requirement. Anything else → 422. */
-export type DmatField = "engineering" | "commerce_finance_economics" | "business_management";
+/** The four UG fields that trigger the dMAT requirement. Anything else → 422. */
+export type DmatField =
+  | "engineering"
+  | "commerce_finance_economics"
+  | "business_management"
+  | "tourism_hospitality";
 
 export type AcademicsPayload = {
   ug_percentage?: number | null;

@@ -19,9 +19,22 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Register — dMAT Mock",
+  title: "Register | dMAT Mock",
   description:
-    "Register for the dMAT mock examination — the Digital Master Test for students applying to Master's programmes in Germany.",
+    "Register for the dMAT mock examination, the Digital Master Test for students applying to Master's programmes in Germany.",
+  /* The app stays out of search results: the marketing pages on
+   * www.admitverse.com (/dmat-mock-test) are the ones that should rank, and
+   * the app's pages (sign-in, dashboards, shared results) are not for search.
+   * Every page inherits this. Links stay followable (follow: true) so the
+   * app's links back to www.admitverse.com still count. NOT a robots.txt Disallow: a
+   * blocked page can't be crawled, so Google never sees the noindex and can
+   * keep an old listing. The same rule is also sent as an X-Robots-Tag header
+   * in next.config.ts. */
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: { index: false, follow: true },
+  },
 };
 
 export const viewport: Viewport = {

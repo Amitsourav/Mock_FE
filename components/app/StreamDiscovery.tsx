@@ -241,7 +241,7 @@ export function StreamDiscovery({
       <Modal
         open={Boolean(pickerCategory)}
         onClose={closePicker}
-        title={pickerCategory ? `${pickerCategory.name} — choose your exam` : undefined}
+        title={pickerCategory ? `${pickerCategory.name}: choose your exam` : undefined}
         size="lg"
       >
         <div className="px-6 pb-6 pt-3">

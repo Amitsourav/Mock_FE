@@ -251,7 +251,7 @@ export function OnboardingWizard({
             {examName}
           </div>
           <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-ink-secondary">
-            We&apos;ll now build your personalized preparation dashboard — mock tests, AI insights
+            We&apos;ll now build your personalized preparation dashboard: mock tests, AI insights
             and a study roadmap tuned to you.
           </p>
           <div className="mt-9 w-full max-w-[300px]">
@@ -633,7 +633,7 @@ function GoalStep(props: {
           What are you preparing for?
         </h1>
         <p className="mt-3 text-[16px] leading-relaxed text-ink-secondary">
-          Pick your goal — we&apos;ll tailor the exams and mock tests to match.
+          Pick your goal and we&apos;ll tailor the exams and mock tests to match.
         </p>
       </div>
 

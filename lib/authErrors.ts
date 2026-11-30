@@ -34,7 +34,7 @@ export function humanizeAuthError(error: AuthError | null, context: "send" | "ve
      NOT tell them to check it — that sends people off correcting a correct
      number. This is ours to fix, so say so and don't imply a user error. */
   if (code === "sms_send_failed" || message.includes("error sending confirmation otp")) {
-    return "We couldn't send the code right now — that's on our side, not your number. Please try again shortly.";
+    return "We couldn't send the code right now. That's on our side, not your number. Please try again shortly.";
   }
 
   // "For security purposes, you can only request this after N seconds."

@@ -219,7 +219,7 @@ function ShareRankCard({
 
   const shareText =
     me.rank != null
-      ? `I'm ranked #${me.rank} of ${me.total_participants} on the dMAT leaderboard — think you can beat me? 🏆`
+      ? `I'm ranked #${me.rank} of ${me.total_participants} on the dMAT leaderboard. Think you can beat me? 🏆`
       : "Check out my dMAT leaderboard standing 🏆";
 
   /** Create the link once; every button funnels through here. */
@@ -346,7 +346,7 @@ function ShareRankCard({
         </p>
       ) : (
         <p className="mt-3 text-[11px] text-ink-secondary">
-          Friends see a snapshot — no login needed.
+          Friends see a snapshot. No login needed.
         </p>
       )}
     </section>
@@ -558,7 +558,7 @@ export function LeaderboardView({
               </p>
               <p className="mt-1.5 text-[14px] leading-relaxed text-surface/90">
                 <span className="font-semibold text-surface">
-                  {gap === 0 ? "Tied — one more mark" : `${gap} mark${gap === 1 ? "" : "s"}`}
+                  {gap === 0 ? "Tied: one more mark" : `${gap} mark${gap === 1 ? "" : "s"}`}
                 </span>{" "}
                 to overtake {nextAbove.display_name} (#{nextAbove.rank}).
               </p>
@@ -586,10 +586,10 @@ export function LeaderboardView({
                 <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
                   {data.me.value != null && data.me.rank != null ? (
                     data.me.rank === 1 ? (
-                      <>You hold the crown — defend it. 👑</>
+                      <>You hold the crown. Defend it. 👑</>
                     ) : (
                       <>
-                        {top3[0].display_name} holds the crown — you&apos;re{" "}
+                        {top3[0].display_name} holds the crown. You&apos;re{" "}
                         <span className="font-semibold text-ink">
                           {Math.max(0, top3[0].value - data.me.value)} marks
                         </span>{" "}

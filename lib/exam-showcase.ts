@@ -74,26 +74,30 @@ export type ShowcaseExam = {
  * Facts below are taken from the official sources, not inferred:
  *   https://www.d-mat.de/en/          (g.a.s.t. — test structure, duration, scoring)
  *   https://aps-india.de/dmat/        (APS India — intake, disciplines, fee, dates)
- * Verified 2026-07-16. Re-check before each intake: the 2026 dates below expire.
+ *   https://www.d-mat.de/en/dmat-in-india/ (g.a.s.t. — India deadlines, test and result dates)
+ * Verified 2026-11-30. Re-check before each sitting: the 2027 dates below expire.
  *
  * Load-bearing facts: developed by g.a.s.t. with Ulm and Kassel (DAAD-supported);
  * Core Module (three subtests of general cognitive skill) + Subject Module;
  * 3.5 hours WITH A BREAK between modules; single-choice, English; scored as a
  * percentile rank plus a dMAT score 0-200 with mean 100; certificates valid
  * indefinitely; EUR 150 at registration; required part of APS documentation from
- * Summer Semester 2027 for Engineering, Commerce/Accounting/Finance/Economics and
- * Business/Management graduates; India APS requires the General Academic Module.
+ * Summer Semester 2027 for Engineering, Commerce/Accounting/Finance/Economics,
+ * Business/Management and Tourism/Travel/Hotel/Hospitality graduates (the last
+ * added by APS India on 5 Nov 2026); exempt if passed both JEE Main and JEE
+ * Advanced (added 26 Nov 2026); India APS requires the General Academic Module.
+ *
+ * 2027 sittings in India (d-mat.de): 16 January (register by 4 January, results
+ * 8 February) and 13 March (register by 1 March, results 5 April).
  *
  * TODO(content-review): "Digital Master Test" matches GET /exams, but d-mat.de
  * titles it "Digital Master Assessment Test". Confirm which name we use publicly.
- * TODO(content-review): the 2026 cycle is a single date (26 Sep). Whether a
- * retake/second sitting exists is NOT stated by either source — no card claims one.
  */
 const DMAT: ShowcaseExam = {
   code: "dMAT",
   name: "Digital Master Test",
-  eyebrow: "dMAT — Digital Master Test",
-  tagline: "Required for APS from Summer 2027. Sit a full mock before 26 September.",
+  eyebrow: "dMAT: Digital Master Test",
+  tagline: "Required for APS from Summer 2027. Sittings: 16 January and 13 March 2027.",
   cards: [
     {
       kind: "benefit",
@@ -103,12 +107,12 @@ const DMAT: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Scored 0 to 200",
-      body: "Your certificate carries a dMAT score from 0 to 200, where 100 is the mean — plus your percentile rank.",
+      body: "Your certificate carries a dMAT score from 0 to 200, where 100 is the mean, plus your percentile rank.",
     },
     {
       kind: "benefit",
       label: "The break, rehearsed",
-      body: "3h30m with a break between modules. Practise the restart — coming back cold is its own skill.",
+      body: "3h30m with a break between modules. Practise the restart: coming back cold is its own skill.",
     },
     {
       kind: "benefit",
@@ -123,7 +127,7 @@ const DMAT: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Built by g.a.s.t.",
-      body: "Developed with Ulm and Kassel and backed by the DAAD — the same house that runs TestAS and onSET.",
+      body: "Developed with Ulm and Kassel and backed by the DAAD, the same house that runs TestAS and onSET.",
     },
     {
       kind: "benefit",
@@ -137,13 +141,13 @@ const DMAT: ShowcaseExam = {
     },
     {
       kind: "tip",
-      label: "26 September 2026",
-      body: "One sitting this cycle. Registration closes 15 September and certificates land 12 October.",
+      label: "Two sittings in 2027",
+      body: "16 January (register by 4 January) and 13 March (register by 1 March). Results 8 February and 5 April.",
     },
     {
       kind: "tip",
       label: "Summer 2027 onward",
-      body: "Mandatory for Engineering, Commerce, Finance, Economics, Business and Management graduates.",
+      body: "Engineering, Commerce, Finance, Economics, Business, Tourism and Hospitality. JEE Main + Advanced: exempt.",
     },
     {
       kind: "tip",
@@ -158,7 +162,7 @@ const DMAT: ShowcaseExam = {
     {
       kind: "tip",
       label: "Score is not admission",
-      body: "The dMAT does not decide your place. Each university sets its own weight — a strong score only opens doors.",
+      body: "The dMAT does not decide your place. Each university sets its own weight. A strong score only opens doors.",
     },
     {
       kind: "tip",
@@ -188,13 +192,13 @@ const DMAT: ShowcaseExam = {
 const CAT: ShowcaseExam = {
   code: "CAT",
   name: "Common Admission Test",
-  eyebrow: "CAT — Common Admission Test",
+  eyebrow: "CAT: Common Admission Test",
   tagline: "Three sections, three clocks, one percentile. Practise the timing.",
   cards: [
     {
       kind: "benefit",
       label: "Sectional percentile",
-      body: "VARC, DILR and QA are scored as three separate percentiles — the way an IIM shortlist actually reads you.",
+      body: "VARC, DILR and QA are scored as three separate percentiles, the way an IIM shortlist actually reads you.",
     },
     {
       kind: "benefit",
@@ -214,7 +218,7 @@ const CAT: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Plus 3, minus 1",
-      body: "MCQs pay 3 and cost 1. Two wrong guesses erase a right answer — accuracy beats attempts.",
+      body: "MCQs pay 3 and cost 1. Two wrong guesses erase a right answer. Accuracy beats attempts.",
     },
     {
       kind: "benefit",
@@ -234,7 +238,7 @@ const CAT: ShowcaseExam = {
     {
       kind: "tip",
       label: "VARC is mostly RC",
-      body: "Reading comprehension dominates VARC. Para-jumbles and odd-one-out are the minority — train reading speed.",
+      body: "Reading comprehension dominates VARC. Para-jumbles and odd-one-out are the minority. Train reading speed.",
     },
     {
       kind: "tip",
@@ -273,7 +277,7 @@ const CAT: ShowcaseExam = {
 const JEE: ShowcaseExam = {
   code: "IIT-JEE",
   name: "Joint Entrance Examination",
-  eyebrow: "IIT-JEE — Joint Entrance Exam",
+  eyebrow: "IIT-JEE: Joint Entrance Exam",
   tagline: "Main is a percentile. Advanced is a different exam. Prepare for both.",
   cards: [
     {
@@ -299,7 +303,7 @@ const JEE: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Advanced shifts yearly",
-      body: "Two papers in one day, and the marking scheme changes yearly — partial credit, multi-correct, no pattern.",
+      body: "Two papers in one day, and the marking scheme changes yearly: partial credit, multi-correct, no pattern.",
     },
     {
       kind: "benefit",
@@ -358,8 +362,8 @@ const JEE: ShowcaseExam = {
 const IELTS: ShowcaseExam = {
   code: "IELTS",
   name: "International English Language Testing System",
-  eyebrow: "IELTS — Academic & General Training",
-  tagline: "Four skills, one band. The overall is a mean — your weakest sets it.",
+  eyebrow: "IELTS: Academic & General Training",
+  tagline: "Four skills, one band. The overall is a mean, so your weakest sets it.",
   cards: [
     {
       kind: "benefit",
@@ -374,7 +378,7 @@ const IELTS: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Academic or General",
-      body: "Universities want Academic. General Training is for work and migration — Reading and Writing differ.",
+      body: "Universities want Academic. General Training is for work and migration. Reading and Writing differ.",
     },
     {
       kind: "benefit",
@@ -399,7 +403,7 @@ const IELTS: ShowcaseExam = {
     {
       kind: "tip",
       label: "Task 2 is worth double",
-      body: "Task 2 carries twice Task 1's weight. Give it 40 of your 60 minutes — a thin essay caps your band.",
+      body: "Task 2 carries twice Task 1's weight. Give it 40 of your 60 minutes. A thin essay caps your band.",
     },
     {
       kind: "tip",
@@ -414,7 +418,7 @@ const IELTS: ShowcaseExam = {
     {
       kind: "tip",
       label: "Listening plays once",
-      body: "There is no replay. Read the questions in the gaps and let a missed answer go — do not chase it.",
+      body: "There is no replay. Read the questions in the gaps and let a missed answer go. Do not chase it.",
     },
     {
       kind: "tip",
@@ -443,7 +447,7 @@ const IELTS: ShowcaseExam = {
 const GMAT: ShowcaseExam = {
   code: "GMAT",
   name: "Graduate Management Admission Test",
-  eyebrow: "GMAT — Graduate Management Admission",
+  eyebrow: "GMAT: Graduate Management Admission",
   tagline: "Focus Edition is shorter and sharper. Data Insights counts as much as Quant.",
   cards: [
     {
@@ -459,7 +463,7 @@ const GMAT: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Scored 205 to 805",
-      body: "Focus scores end in a 5 — a 705 is not a 700. Old and new scales do not map onto each other.",
+      body: "Focus scores end in a 5: a 705 is not a 700. Old and new scales do not map onto each other.",
     },
     {
       kind: "benefit",
@@ -528,7 +532,7 @@ const GMAT: ShowcaseExam = {
 const GRE: ShowcaseExam = {
   code: "GRE",
   name: "Graduate Record Examinations",
-  eyebrow: "GRE — Graduate Record Examinations",
+  eyebrow: "GRE: Graduate Record Examinations",
   tagline: "Under two hours since the 2023 cut. One essay, no unscored section.",
   cards: [
     {
@@ -554,7 +558,7 @@ const GRE: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Adaptive by section",
-      body: "Your first section's performance sets the second's difficulty — the sections adapt, not the questions.",
+      body: "Your first section's performance sets the second's difficulty. The sections adapt, not the questions.",
     },
     {
       kind: "benefit",
@@ -579,7 +583,7 @@ const GRE: ShowcaseExam = {
     {
       kind: "tip",
       label: "Quantitative Comparison",
-      body: "The four-choice QC format is unique to the GRE. Learn it cold — it is free marks once the pattern lands.",
+      body: "The four-choice QC format is unique to the GRE. Learn it cold. It is free marks once the pattern lands.",
     },
     {
       kind: "tip",
@@ -589,12 +593,12 @@ const GRE: ShowcaseExam = {
     {
       kind: "tip",
       label: "No penalty, ever",
-      body: "Wrong answers cost nothing. Every blank is a mark forfeited — fill in everything before time.",
+      body: "Wrong answers cost nothing. Every blank is a mark forfeited. Fill in everything before time.",
     },
     {
       kind: "tip",
       label: "GRE or GMAT",
-      body: "Most business schools now take either. Sit whichever suits you; the GRE suits verbal-strong candidates.",
+      body: "Most business schools now take either. Sit whichever suits you. The GRE suits verbal-strong candidates.",
     },
     {
       kind: "tip",
@@ -613,7 +617,7 @@ const GRE: ShowcaseExam = {
 const TOEFL: ShowcaseExam = {
   code: "TOEFL",
   name: "Test of English as a Foreign Language",
-  eyebrow: "TOEFL iBT — Internet-Based Test",
+  eyebrow: "TOEFL iBT: Internet-Based Test",
   tagline: "Two hours, four skills, 120 marks. Academic English, tested academically.",
   cards: [
     {
@@ -629,7 +633,7 @@ const TOEFL: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Academic discussion",
-      body: "The independent essay is gone. Writing for an Academic Discussion replaced it — shorter, thread-style.",
+      body: "The independent essay is gone. Writing for an Academic Discussion replaced it: shorter, thread-style.",
     },
     {
       kind: "benefit",
@@ -698,13 +702,13 @@ const TOEFL: ShowcaseExam = {
 const SAT: ShowcaseExam = {
   code: "SAT",
   name: "Scholastic Assessment Test",
-  eyebrow: "SAT — Scholastic Assessment Test",
+  eyebrow: "SAT: Scholastic Assessment Test",
   tagline: "Digital, adaptive, about two hours. Module one sets module two's ceiling.",
   cards: [
     {
       kind: "benefit",
       label: "Digital and adaptive",
-      body: "Sat in Bluebook, roughly 2h14m. Two sections, each two modules — shorter than the paper SAT ever was.",
+      body: "Sat in Bluebook, roughly 2h14m. Two sections, each two modules, shorter than the paper SAT ever was.",
     },
     {
       kind: "benefit",
@@ -734,7 +738,7 @@ const SAT: ShowcaseExam = {
     {
       kind: "benefit",
       label: "Flag and review",
-      body: "You can mark questions and return within the module — but never across modules once one closes.",
+      body: "You can mark questions and return within the module, but never across modules once one closes.",
     },
     {
       kind: "tip",
@@ -774,7 +778,7 @@ const SAT: ShowcaseExam = {
     {
       kind: "tip",
       label: "Superscore policies vary",
-      body: "Some universities combine your best sections across dates; others do not. Check before you re-sit.",
+      body: "Some universities combine your best sections across dates, others do not. Check before you re-sit.",
     },
   ],
 };

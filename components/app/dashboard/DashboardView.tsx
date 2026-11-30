@@ -126,7 +126,7 @@ function EmptyState() {
         Your readiness report is waiting
       </h2>
       <p className="mx-auto mt-3 max-w-[46ch] text-[15px] leading-relaxed text-ink-secondary">
-        Take your first mock and this becomes your command centre — a predicted score, a written
+        Take your first mock and this becomes your command centre: a predicted score, a written
         diagnosis of what to fix next, concept mastery, your testing personality, and every attempt
         broken down.
       </p>
